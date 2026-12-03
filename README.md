@@ -1,6 +1,6 @@
 # Browseropener
 
-Eine einfache Browser-Oberfläche als statische GitHub-Pages-Website.
+Eine einfache Browser-Oberfläche als statische GitHub-Pages-Website. Adressen und Suchanfragen werden in einem neuen Browser-Tab geöffnet.
 
 ## Start
 
@@ -17,6 +17,8 @@ Die Veröffentlichung erfolgt unter:
 
 https://nicolas1241.github.io/Browseropener/
 
-## Hinweis
+## Warum öffnen sich Seiten in einem eigenen Tab?
 
-Viele Websites, darunter Google, YouTube und GitHub, erlauben keine Einbettung in iframes. Eine solche Seite kann über **„In neuem Fenster öffnen“** geöffnet werden.
+Viele Websites untersagen aus Sicherheitsgründen, dass andere Seiten sie in einem eingebetteten Fenster anzeigen. Eine statische Webseite kann diese Vorgabe nicht umgehen. Deshalb öffnet Browseropener die eingegebene Adresse direkt in einem neuen Tab.
+
+Für einen vollständig eingebetteten, fernbedienbaren Browser wäre ein eigener Remote-Browser-Server nötig; GitHub Pages kann diesen Server nicht bereitstellen.

@@ -1,12 +1,9 @@
 const addressForm = document.querySelector('#addressForm');
-const searchForm = document.querySelector('#searchForm');
 const address = document.querySelector('#address');
-const search = document.querySelector('#search');
 const content = document.querySelector('#content');
 const notice = document.querySelector('#notice');
 const openExternal = document.querySelector('#openExternal');
 let currentUrl = '';
-let lastTabTitle = 'Neue Seite';
 
 function normalizeUrl(value) {
   const trimmed = value.trim();
@@ -19,49 +16,40 @@ function normalizeUrl(value) {
 function openUrl(value) {
   const url = normalizeUrl(value);
   if (!url) return;
+
   currentUrl = url;
   address.value = url;
-  search.value = '';
-  notice.hidden = true;
+  document.querySelector('.tab-title').textContent = new URL(url).hostname.replace(/^www\./, '');
 
-  const wrap = document.createElement('div');
-  wrap.className = 'preview-wrap';
-  const frame = document.createElement('iframe');
-  frame.className = 'preview';
-  frame.title = 'Geöffnete Webseite';
-  frame.referrerPolicy = 'no-referrer';
-  frame.src = url;
-  wrap.appendChild(frame);
-  content.replaceChildren(wrap);
-
-  try {
-    lastTabTitle = new URL(url).hostname.replace(/^www\./, '');
-  } catch {
-    lastTabTitle = 'Neue Seite';
-  }
-  document.querySelector('.tab-title').textContent = lastTabTitle;
-
-  window.setTimeout(() => {
-    if (currentUrl === url) notice.hidden = false;
-  }, 2500);
+  // Arbitrary sites commonly block iframe embedding with CSP or X-Frame-Options.
+  // Open the requested page directly from the user's click/submit gesture instead.
+  const opened = window.open(url, '_blank', 'noopener,noreferrer');
+  notice.hidden = false;
+  notice.querySelector('strong').textContent = opened
+    ? 'Die Website wurde in einem neuen Tab geöffnet.'
+    : 'Der Browser hat das neue Fenster blockiert.';
+  notice.querySelector('p').textContent = opened
+    ? 'Viele Websites verbieten die Einbettung in andere Seiten. Deshalb wird die Website direkt in einem eigenen Tab angezeigt.'
+    : 'Erlaube Pop-ups für diese Seite oder nutze die Schaltfläche, um die Website zu öffnen.';
+  openExternal.textContent = 'Website öffnen';
 }
 
 addressForm.addEventListener('submit', event => {
-  event.preventEvent?.();
   event.preventDefault();
   openUrl(address.value);
 });
 
-searchForm.addEventListener('submit', event => {
+content.addEventListener('submit', event => {
+  if (event.target.id !== 'searchForm') return;
   event.preventDefault();
-  openUrl(search.value);
+  openUrl(event.target.querySelector('input').value);
 });
 
-document.querySelectorAll('[data-url]').forEach(link => {
-  link.addEventListener('click', event => {
-    event.preventDefault();
-    openUrl(link.dataset.url);
-  });
+content.addEventListener('click', event => {
+  const link = event.target.closest('[data-url]');
+  if (!link) return;
+  event.preventDefault();
+  openUrl(link.dataset.url);
 });
 
 openExternal.addEventListener('click', () => {
@@ -69,7 +57,7 @@ openExternal.addEventListener('click', () => {
 });
 
 document.querySelector('#reload').addEventListener('click', () => {
-  if (currentUrl) openUrl(currentUrl);
+  if (currentUrl) window.open(currentUrl, '_blank', 'noopener,noreferrer');
 });
 
 document.querySelector('#newTab').addEventListener('click', () => {
@@ -83,7 +71,7 @@ document.querySelector('#newTab').addEventListener('click', () => {
       <h1>Wohin möchtest du gehen?</h1>
       <form id="searchForm" class="search-form">
         <span aria-hidden="true">⌕</span>
-        <input id="search" type="search" placeholder="Adresse oder Suche eingeben" aria-label="Adresse oder Suche" />
+        <input type="search" placeholder="Adresse oder Suche eingeben" aria-label="Adresse oder Suche" />
       </form>
       <div class="shortcuts">
         <a href="#" data-url="https://www.google.com"><span class="shortcut google">G</span><small>Google</small></a>
@@ -92,6 +80,4 @@ document.querySelector('#newTab').addEventListener('click', () => {
         <a href="#" data-url="https://de.wikipedia.org"><span class="shortcut wiki">W</span><small>Wikipedia</small></a>
       </div>
     </div>`;
-  location.reload = location.reload;
-  location.href = './';
 });

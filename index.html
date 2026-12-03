@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Browser Opener</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Browser Opener Startseite">
+        <span class="brand-mark">B</span>
+        <span>Browser Opener</span>
+      </a>
+      <button id="newTab" class="icon-button" type="button" title="Neuer Tab" aria-label="Neuer Tab">＋</button>
+    </header>
+
+    <section class="browser-card">
+      <div class="tabs" aria-label="Offene Tabs">
+        <button class="tab active" type="button">
+          <span class="tab-favicon">⌂</span>
+          <span class="tab-title">Neue Seite</span>
+          <span class="tab-close" aria-label="Tab schließen">×</span>
+        </button>
+      </div>
+
+      <form id="addressForm" class="address-row">
+        <button id="back" class="nav-button" type="button" title="Zurück" aria-label="Zurück">←</button>
+        <button id="forward" class="nav-button" type="button" title="Vorwärts" aria-label="Vorwärts">→</button>
+        <button id="reload" class="nav-button" type="button" title="Neu laden" aria-label="Neu laden">↻</button>
+        <div class="address-bar">
+          <span id="securityIcon" aria-hidden="true">◉</span>
+          <input id="address" type="text" value="" placeholder="Adresse oder Suche eingeben" autocomplete="off" aria-label="Webadresse" />
+        </div>
+        <button class="nav-button" type="submit" title="Öffnen" aria-label="Öffnen">➜</button>
+      </form>
+
+      <div id="content" class="content">
+        <div class="home">
+          <div class="orb"><span>B</span></div>
+          <h1>Wohin möchtest du gehen?</h1>
+          <form id="searchForm" class="search-form">
+            <span aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="Adresse oder Suche eingeben" aria-label="Adresse oder Suche" />
+          </form>
+          <div class="shortcuts">
+            <a href="#" data-url="https://www.google.com"><span class="shortcut google">G</span><small>Google</small></a>
+            <a href="#" data-url="https://www.youtube.com"><span class="shortcut youtube">▶</span><small>YouTube</small></a>
+            <a href="#" data-url="https://github.com"><span class="shortcut github">GH</span><small>GitHub</small></a>
+            <a href="#" data-url="https://de.wikipedia.org"><span class="shortcut wiki">W</span><small>Wikipedia</small></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="notice" class="notice" role="alert" hidden>
+      <strong>Diese Seite blockiert die Einbettung.</strong>
+      <p>Viele Websites erlauben keine Darstellung in einem iframe. Öffne die Adresse stattdessen in einem eigenen Browserfenster.</p>
+      <button id="openExternal" type="button">In neuem Fenster öffnen</button>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
